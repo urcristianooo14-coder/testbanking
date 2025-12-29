@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank - Premium Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <ion-icon name="prism-outline" class="logo-icon"></ion-icon>
+                <span>NovaBank</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <ion-icon name="swap-horizontal-outline"></ion-icon>
+                    <span>Transactions</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <ion-icon name="card-outline"></ion-icon>
+                    <span>Cards</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <ion-icon name="pie-chart-outline"></ion-icon>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="user-profile-mini">
+                <img src="https://ui-avatars.com/api/?name=Alex+Doe&background=3b82f6&color=fff" alt="User">
+                <div class="user-info">
+                    <p class="name">Alex Doe</p>
+                    <p class="role">Premium Member</p>
+                </div>
+                <ion-icon name="log-out-outline" class="logout-btn"></ion-icon>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome-text">
+                    <h1>Welcome back, Alex!</h1>
+                    <p>Here's your financial overview for today.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <ion-icon name="search-outline"></ion-icon>
+                        <input type="text" placeholder="Search transactions...">
+                    </div>
+                    <button class="icon-btn notification">
+                        <ion-icon name="notifications-outline"></ion-icon>
+                        <span class="badge"></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Left Column -->
+                <div class="content-left">
+                    <!-- Cards Section -->
+                    <section class="cards-section">
+                        <div class="section-header">
+                            <h2>My Cards</h2>
+                            <button class="add-card-btn"><ion-icon name="add-outline"></ion-icon></button>
+                        </div>
+                        <div class="cards-container">
+                            <!-- Glassmorphism Card 1 -->
+                            <div class="bank-card active">
+                                <div class="card-top">
+                                    <span class="chip"></span>
+                                    <ion-icon name="wifi-outline"></ion-icon>
+                                </div>
+                                <div class="card-details">
+                                    <div class="balance-label">Current Balance</div>
+                                    <div class="balance-value" id="main-balance">$12,450.00</div>
+                                </div>
+                                <div class="card-bottom">
+                                    <div class="card-number">**** **** **** 4289</div>
+                                    <div class="card-expiry">12/26</div>
+                                </div>
+                                <div class="card-bg-decoration"></div>
+                            </div>
+                            <!-- Card 2 (Visual only) -->
+                            <div class="bank-card secondary">
+                                <div class="card-top">
+                                    <span class="chip"></span>
+                                    <ion-icon name="wifi-outline"></ion-icon>
+                                </div>
+                                <div class="card-details">
+                                    <div class="balance-label">Savings</div>
+                                    <div class="balance-value">$4,200.50</div>
+                                </div>
+                                <div class="card-bottom">
+                                    <div class="card-number">**** **** **** 9921</div>
+                                    <div class="card-expiry">09/25</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Transaction List -->
+                    <section class="transactions-section">
+                        <div class="section-header">
+                            <h2>Recent Transactions</h2>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="transactions-list" id="transaction-list">
+                            <!-- JS will inject items here -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column -->
+                <div class="content-right">
+                    <!-- Quick Transfer -->
+                    <section class="transfer-section glass-panel">
+                        <h2>Quick Transfer</h2>
+                        <form id="transfer-form">
+                            <div class="user-selection">
+                                <div class="user-avatar selected">
+                                    <img src="https://ui-avatars.com/api/?name=Sarah+J" alt="Sarah">
+                                    <span>Sarah</span>
+                                </div>
+                                <div class="user-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Mike+T" alt="Mike">
+                                    <span>Mike</span>
+                                </div>
+                                <div class="user-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=Mom" alt="Mom">
+                                    <span>Mom</span>
+                                </div>
+                                <div class="user-avatar add-new">
+                                    <ion-icon name="add"></ion-icon>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Enter Amount</label>
+                                <div class="amount-input-wrapper">
+                                    <span class="currency">$</span>
+                                    <input type="number" id="transfer-amount" placeholder="0.00" min="1" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="transfer-btn">
+                                Send Money
+                                <ion-icon name="arrow-forward-outline"></ion-icon>
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Stats / Chart (Placeholder visual) -->
+                    <section class="stats-section glass-panel">
+                        <h2>Monthly Spending</h2>
+                        <div class="stats-visual">
+                            <div class="stat-bar" style="height: 60%"></div>
+                            <div class="stat-bar active" style="height: 85%"></div>
+                            <div class="stat-bar" style="height: 40%"></div>
+                            <div class="stat-bar" style="height: 55%"></div>
+                            <div class="stat-bar" style="height: 70%"></div>
+                        </div>
+                        <div class="stats-info">
+                            <p>You spent <strong>$2,450</strong> this month</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <span id="toast-message">Transaction Successful</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
